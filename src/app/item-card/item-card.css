@@ -7,3 +7,12 @@
   border-radius: 8px;
   margin-bottom: 8px;
 }
+.badge {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 14px;
+  color: #c62828;
+  white-space: nowrap;
+}
+
+.out { opacity: 0.8; }
