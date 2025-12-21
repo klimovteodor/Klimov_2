@@ -5,7 +5,13 @@
   <p><b>Бренд:</b> {{ item.brand }}</p>
   <p><b>Ціна:</b> {{ item.price }} грн</p>
   <p><b>Стан:</b> {{ item.inStock ? 'Активний' : 'Не активний' }}</p>
-  <p *ngIf="!item.inStock" class="badge">
-    Немає в наявності
-  </p>
-  </div>
+
+  <a
+    *ngIf="item.inStock"
+    class="details"
+    [routerLink]="['/items', item.id]"
+    (click)="onDetailsClick()"
+  >
+    Детальніше
+  </a>
+</div>

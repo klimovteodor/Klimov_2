@@ -16,3 +16,17 @@
 }
 
 .out { opacity: 0.8; }
+
+.details {
+  display: block;
+  width: fit-content;
+  margin: 10px auto 0;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #6a0dad;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  text-align: center;
+}
+.details:hover { opacity: 0.9; }

@@ -1,8 +1,16 @@
 <h2 class="MainTitle">Список гаджетів доступних до покупки</h2>
 
-<div class="grid">
-  <app-item-card *ngFor="let g of items"
-                 [item]="g">
+<input
+  class="search"
+  type="text"
+  placeholder="Пошук за назвою або брендом..."
+  [(ngModel)]="searchTerm"
+/>
 
-  </app-item-card>
+<div class="grid">
+  <app-item-card
+    *ngFor="let g of filteredItems"
+    [item]="g"
+    (selected)="onItemSelected($event)"
+  ></app-item-card>
 </div>
