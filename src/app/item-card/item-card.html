@@ -1,0 +1,17 @@
+<div class="card" [ngClass]="{ out: !item.inStock }">
+  <img [src]="item.imageUrl" alt="{{ item.name }}" class="image" />
+
+  <h3>{{ item.name }}</h3>
+  <p><b>Бренд:</b> {{ item.brand }}</p>
+  <p><b>Ціна:</b> {{ item.price }} грн</p>
+  <p><b>Стан:</b> {{ item.inStock ? 'Активний' : 'Не активний' }}</p>
+
+  <a
+    *ngIf="item.inStock"
+    class="details"
+    [routerLink]="['/items', item.id]"
+    (click)="onDetailsClick()"
+  >
+    Детальніше
+  </a>
+</div>

@@ -1,0 +1,32 @@
+.card { border: 1px solid #ddd; padding: 8px; border-radius: 10px; }
+
+.image {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+.badge {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 14px;
+  color: #c62828;
+  white-space: nowrap;
+}
+
+.out { opacity: 0.8; }
+
+.details {
+  display: block;
+  width: fit-content;
+  margin: 10px auto 0;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #6a0dad;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  text-align: center;
+}
+.details:hover { opacity: 0.9; }

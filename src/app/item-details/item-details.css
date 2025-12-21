@@ -1,0 +1,4 @@
+.wrap { max-width: 800px; margin: 0 auto; }
+.img { width: 100%; border-radius: 12px; margin: 12px 0; }
+.back { padding: 8px 12px; border-radius: 10px; border: 1px solid #ddd; background: #f7f7f7; cursor: pointer; }
+.back:hover { opacity: 0.9; }
