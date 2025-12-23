@@ -5,11 +5,12 @@
   type="text"
   placeholder="Пошук за назвою або брендом..."
   [(ngModel)]="searchTerm"
+  (ngModelChange)="onSearchChange($event)"
 />
 
 <div class="grid">
   <app-item-card
-    *ngFor="let g of filteredItems"
+    *ngFor="let g of items"
     [item]="g"
     (selected)="onItemSelected($event)"
   ></app-item-card>

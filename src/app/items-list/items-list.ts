@@ -1,38 +1,53 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Subject, takeUntil } from 'rxjs';
+
 import { Gadget } from '../shared/models/gadget.model';
 import { ItemCardComponent } from '../item-card/item-card';
 import { DataService } from '../shared/services/data.service';
 
-
 @Component({
   selector: 'app-items-list',
   standalone: true,
-  imports: [CommonModule, FormsModule,ItemCardComponent],
+  imports: [CommonModule, FormsModule, ItemCardComponent],
   templateUrl: './items-list.html',
   styleUrls: ['./items-list.css'],
 })
-export class ItemsListComponent implements OnInit {
+export class ItemsListComponent implements OnInit, OnDestroy {
   searchTerm = '';
   items: Gadget[] = [];
+
+  private readonly destroy$ = new Subject<void>();
 
   constructor(private readonly dataService: DataService) {}
 
   ngOnInit(): void {
-    this.items = this.dataService.getItems();
+
+    this.dataService.getItems()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe();
+
+
+    this.dataService.items$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(list => {
+        this.items = list;
+      });
   }
 
-  get filteredItems(): Gadget[] {
-    const q = this.searchTerm.trim().toLowerCase();
-    if (!q) return this.items;
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
 
-    return this.items.filter(x =>
-      x.name.toLowerCase().includes(q) || x.brand.toLowerCase().includes(q)
-    );
+
+  onSearchChange(value: string): void {
+    this.searchTerm = value;
+    this.dataService.filterItems(value);
   }
 
   onItemSelected(item: Gadget): void {
-    console.log('Обраний елемент:', item); //
+    console.log('Обраний елемент:', item);
   }
 }

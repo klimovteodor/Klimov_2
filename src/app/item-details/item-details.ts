@@ -13,10 +13,13 @@ import { DataService } from '../shared/services/data.service';
 export class ItemDetailsComponent implements OnInit {
   item?: Gadget;
 
-  constructor(private route: ActivatedRoute, private data: DataService) {}
+  constructor(private readonly route: ActivatedRoute, private readonly  dataService: DataService) {}
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
-    this.item = this.data.getItemById(id);
+
+    this.dataService.getItemById(id).subscribe((res) => {
+      this.item = res;
+    });
   }
 }
