@@ -1,0 +1,54 @@
+.details-wrap {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  text-decoration: none;
+  color: #6a0dad;
+  font-weight: 600;
+}
+
+.details-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+}
+
+.details-image {
+  max-width: 180px !important;
+  max-height: 180px !important;
+  width: auto;
+  height: auto;
+  display: block;
+}
+
+
+.details-info {
+  flex: 1;
+}
+
+.details-title {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.in {
+  color: green;
+  font-weight: 600;
+}
+
+.out {
+  color: #c62828;
+  font-weight: 600;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  font-size: 18px;
+}

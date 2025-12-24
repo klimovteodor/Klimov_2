@@ -1,0 +1,30 @@
+<div *ngIf="item$ | async as item; else loading" class="details-wrap">
+
+  <a routerLink="/items" class="back-link">← Назад до списку</a>
+
+  <div class="details-card">
+    <img
+      [src]="item.imageUrl"
+      alt="{{ item.name }}"
+      class="details-image"
+    />
+
+    <div class="details-info">
+      <h2 class="details-title">{{ item.name }}</h2>
+
+      <p><b>Бренд:</b> {{ item.brand }}</p>
+      <p><b>Ціна:</b> {{ item.price }} грн</p>
+      <p>
+        <b>Статус:</b>
+        <span [class.in]="item.inStock" [class.out]="!item.inStock">
+          {{ item.inStock ? 'В наявності' : 'Немає в наявності' }}
+        </span>
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<ng-template #loading>
+  <p class="loading">Завантаження...</p>
+</ng-template>

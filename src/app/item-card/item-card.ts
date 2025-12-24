@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Gadget } from '../shared/models/gadget.model';
 import { RouterLink } from '@angular/router';
+import { Gadget } from '../shared/models/gadget.model';
 
 @Component({
   selector: 'app-item-card',
@@ -12,10 +12,10 @@ import { RouterLink } from '@angular/router';
 })
 export class ItemCardComponent {
   @Input() item!: Gadget;
-
   @Output() selected = new EventEmitter<Gadget>();
 
-  onDetailsClick(): void {
+  onDetailsClick(event: MouseEvent): void {
+
     this.selected.emit(this.item);
   }
 }

@@ -10,7 +10,7 @@
     *ngIf="item.inStock"
     class="details"
     [routerLink]="['/items', item.id]"
-    (click)="onDetailsClick()"
+    (click)="onDetailsClick($event)"
   >
     Детальніше
   </a>

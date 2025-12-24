@@ -23,11 +23,12 @@ export class ItemsListComponent implements OnInit, OnDestroy {
   constructor(private readonly dataService: DataService) {}
 
   ngOnInit(): void {
-
     this.dataService.getItems()
       .pipe(takeUntil(this.destroy$))
-      .subscribe();
+      .subscribe(list => {
 
+        this.items = list;
+      });
 
     this.dataService.items$
       .pipe(takeUntil(this.destroy$))
