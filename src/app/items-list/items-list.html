@@ -8,8 +8,7 @@
   class="search"
   type="text"
   placeholder="Пошук за назвою або брендом..."
-  [(ngModel)]="searchTerm"
-  (ngModelChange)="onSearchChange($event)"
+  [formControl]="search"
 />
 
 <div class="grid">
@@ -18,3 +17,4 @@
     [item]="g"
   ></app-item-card>
 </div>
+

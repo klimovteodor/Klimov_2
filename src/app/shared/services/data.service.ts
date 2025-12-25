@@ -1,56 +1,78 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, of } from 'rxjs';
+import {
+  BehaviorSubject,
+  Observable,
+  catchError,
+  throwError,
+  tap,
+  switchMap,
+  map,
+  of,
+} from 'rxjs';
+import { HttpClient } from '@angular/common/http';
 import { Gadget } from '../models/gadget.model';
 
-@Injectable({
-  providedIn: 'root',
-})
-
+@Injectable({ providedIn: 'root' })
 export class DataService {
-  private allItems: Gadget[] = [
-    { id: 1, name: 'Smart Watch X', brand: 'Apple', price: 1999, inStock: true,  imageUrl: 'https://euro-markt.cz/cdn/shop/products/watch-dmjpg.jpg?v=1623137444&width=800' },
-    { id: 2, name: 'Wireless Headphones Pro', brand: 'Sony', price: 4999, inStock: false, imageUrl: 'https://image.alza.cz/products/RO980f01/RO980f01.jpg?width=230&height=230' },
-    { id: 3, name: 'Power Bank 20000mAh', brand: 'Anker', price: 1299, inStock: true,  imageUrl: 'https://images.samsung.com/is/image/samsung/p6pim/cz/eb-p4520xuegeu/gallery/cz-battery-pack-20000mah-eb-p4520-eb-p4520xuegeu-541529861?$Q90_1368_1094_F_JPG$' },
-    { id: 4, name: 'iPhone 13', brand: 'Apple', price: 20000, inStock: false, imageUrl: 'data:image/jpeg;base64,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' },
-  ];
-
-  private readonly itemsSubject = new BehaviorSubject<Gadget[]>(this.allItems);
+  private readonly itemsSubject = new BehaviorSubject<Gadget[]>([]);
   readonly items$ = this.itemsSubject.asObservable();
 
+  private allItemsCache: Gadget[] = [];
 
-  getItems(): Observable<Gadget[]> {
-    return of(this.allItems);
+  constructor(private http: HttpClient) {}
+
+  loadItems(): Observable<Gadget[]> {
+    return this.http.get<Gadget[]>('/items').pipe(
+      tap((items) => {
+        this.allItemsCache = items;
+        this.itemsSubject.next(items);
+      }),
+      catchError((err) => {
+        console.error('loadItems error:', err);
+        return throwError(() => new Error('Не вдалося завантажити список товарів.'));
+      })
+    );
+  }
+
+  getItemById(id: number): Observable<Gadget> {
+    return this.http.get<Gadget>(`/items/${id}`).pipe(
+      catchError((err) => {
+        console.error('getItemById error:', err);
+        return throwError(() => new Error('Не вдалося завантажити товар.'));
+      })
+    );
+  }
+
+  addItem(payload: Omit<Gadget, 'id'>): Observable<Gadget[]> {
+    return this.http.post<Gadget>('/items', payload).pipe(
+      switchMap(() => this.loadItems()),
+      catchError((err) => {
+        console.error('addItem error:', err);
+        return throwError(() => new Error('Не вдалося додати товар.'));
+      })
+    );
   }
 
 
-  filterItems(query: string): void {
+  searchItems(query: string): Observable<Gadget[]> {
     const q = query.trim().toLowerCase();
 
-    if (!q) {
-      this.itemsSubject.next(this.allItems);
-      return;
+    if (!this.allItemsCache.length) {
+      return this.loadItems().pipe(
+        map(() => this.applyLocalFilter(q))
+      );
     }
 
-    const filtered = this.allItems.filter((x) =>
+    const filtered = this.applyLocalFilter(q);
+    this.itemsSubject.next(filtered);
+    return of(filtered);
+  }
+
+  private applyLocalFilter(q: string): Gadget[] {
+    if (!q) return this.allItemsCache;
+
+    return this.allItemsCache.filter((x) =>
       x.name.toLowerCase().includes(q) || x.brand.toLowerCase().includes(q)
     );
-
-    this.itemsSubject.next(filtered);
   }
-
-  getItemById(id: number): Observable<Gadget | undefined> {
-    const found = this.allItems.find((x) => x.id === id);
-    return of(found);
-  }
-
-  addItem(payload: Omit<Gadget, 'id'>): void {
-    const nextId =
-      this.allItems.length ? Math.max(...this.allItems.map(x => x.id)) + 1 : 1;
-
-    const newItem: Gadget = { id: nextId, ...payload };
-
-    this.allItems = [newItem, ...this.allItems];
-    this.itemsSubject.next(this.allItems);
-  }
-
 }

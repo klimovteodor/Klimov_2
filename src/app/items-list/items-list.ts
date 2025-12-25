@@ -1,26 +1,38 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { Observable } from 'rxjs';
+import { ReactiveFormsModule, FormControl } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { Gadget } from '../shared/models/gadget.model';
+import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
+
 import { ItemCardComponent } from '../item-card/item-card';
 import { DataService } from '../shared/services/data.service';
+import { Gadget } from '../shared/models/gadget.model';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-items-list',
   standalone: true,
-  imports: [CommonModule, FormsModule,RouterLink, ItemCardComponent],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink, ItemCardComponent],
   templateUrl: './items-list.html',
   styleUrls: ['./items-list.css'],
 })
-export class ItemsListComponent {
+export class ItemsListComponent implements OnInit {
   private dataService = inject(DataService);
-  searchTerm = '';
+
+  search = new FormControl<string>('', { nonNullable: true });
+
   items$: Observable<Gadget[]> = this.dataService.items$;
 
-  onSearchChange(value: string): void {
-    this.searchTerm = value;
-    this.dataService.filterItems(value);
+  ngOnInit(): void {
+
+    this.dataService.loadItems().subscribe();
+
+    this.search.valueChanges
+      .pipe(debounceTime(300), distinctUntilChanged())
+      .subscribe((value) => {
+        const q = value.trim();
+        if (!q) this.dataService.loadItems().subscribe();
+        else this.dataService.searchItems(q).subscribe();
+      });
   }
 }

@@ -1,8 +1,15 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { switchMap, map, tap } from 'rxjs';
+import { catchError, map, of, startWith, switchMap } from 'rxjs';
+
 import { DataService } from '../shared/services/data.service';
+import { Gadget } from '../shared/models/gadget.model';
+
+type DetailsState =
+  | { status: 'loading' }
+  | { status: 'error'; message: string }
+  | { status: 'success'; item: Gadget };
 
 @Component({
   selector: 'app-item-details-view',
@@ -15,10 +22,20 @@ export class ItemDetailsViewComponent {
   private route = inject(ActivatedRoute);
   private dataService = inject(DataService);
 
-  item$ = this.route.paramMap.pipe(
-    map(params => Number(params.get('id'))),
-    tap(id => console.log('ROUTE id =', id)),
-    switchMap(id => this.dataService.getItemById(id)),
-    tap(item => console.log('ITEM =', item))
+  state$ = this.route.paramMap.pipe(
+    map((params) => Number(params.get('id'))),
+    switchMap((id) =>
+      this.dataService.getItemById(id).pipe(
+        map((item) => ({ status: 'success', item } as DetailsState)),
+        catchError((err) => {
+          console.error('Details error:', err);
+          return of({
+            status: 'error',
+            message: 'Елемент не знайдено або сталася помилка завантаження.',
+          } as DetailsState);
+        })
+      )
+    ),
+    startWith({ status: 'loading' } as DetailsState)
   );
 }

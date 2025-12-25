@@ -45,12 +45,13 @@ export class ItemFormComponent {
 
   submit(): void {
     this.form.markAllAsTouched();
-
     if (this.form.invalid) return;
 
-    const value = this.form.getRawValue(); // всі поля типізовано
-    this.dataService.addItem(value);
+    const value = this.form.getRawValue();
 
-    this.router.navigate(['/items']);
+    this.dataService.addItem(value).subscribe({
+      next: () => this.router.navigate(['/items']),
+      error: (e) => console.error(e),
+    });
   }
 }
