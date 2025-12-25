@@ -7,7 +7,7 @@ import { Gadget } from '../models/gadget.model';
 })
 
 export class DataService {
-  private readonly allItems: Gadget[] = [
+  private allItems: Gadget[] = [
     { id: 1, name: 'Smart Watch X', brand: 'Apple', price: 1999, inStock: true,  imageUrl: 'https://euro-markt.cz/cdn/shop/products/watch-dmjpg.jpg?v=1623137444&width=800' },
     { id: 2, name: 'Wireless Headphones Pro', brand: 'Sony', price: 4999, inStock: false, imageUrl: 'https://image.alza.cz/products/RO980f01/RO980f01.jpg?width=230&height=230' },
     { id: 3, name: 'Power Bank 20000mAh', brand: 'Anker', price: 1299, inStock: true,  imageUrl: 'https://images.samsung.com/is/image/samsung/p6pim/cz/eb-p4520xuegeu/gallery/cz-battery-pack-20000mah-eb-p4520-eb-p4520xuegeu-541529861?$Q90_1368_1094_F_JPG$' },
@@ -42,4 +42,15 @@ export class DataService {
     const found = this.allItems.find((x) => x.id === id);
     return of(found);
   }
+
+  addItem(payload: Omit<Gadget, 'id'>): void {
+    const nextId =
+      this.allItems.length ? Math.max(...this.allItems.map(x => x.id)) + 1 : 1;
+
+    const newItem: Gadget = { id: nextId, ...payload };
+
+    this.allItems = [newItem, ...this.allItems];
+    this.itemsSubject.next(this.allItems);
+  }
+
 }

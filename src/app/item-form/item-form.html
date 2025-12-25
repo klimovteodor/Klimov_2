@@ -1,0 +1,53 @@
+<div class="wrap">
+  <a routerLink="/items" class="back">← Назад до списку</a>
+
+  <h2 class="title">Додати новий гаджет</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="form">
+
+    <label class="label">
+      Назва
+      <input class="input" type="text" formControlName="name" placeholder="Напр. Smart Watch X" />
+    </label>
+    <div class="error" *ngIf="f.name.touched && f.name.invalid">
+      <div *ngIf="f.name.errors?.['required']">Назва обов’язкова.</div>
+      <div *ngIf="f.name.errors?.['minlength']">Назва має бути мінімум 2 символи.</div>
+    </div>
+
+    <label class="label">
+      Бренд
+      <input class="input" type="text" formControlName="brand" placeholder="Напр. Apple" />
+    </label>
+    <div class="error" *ngIf="f.brand.touched && f.brand.invalid">
+      <div *ngIf="f.brand.errors?.['required']">Бренд обов’язковий.</div>
+    </div>
+
+    <!-- Price -->
+    <label class="label">
+      Ціна (грн)
+      <input class="input" type="number" formControlName="price" min="1" />
+    </label>
+    <div class="error" *ngIf="f.price.touched && f.price.invalid">
+      <div *ngIf="f.price.errors?.['required']">Ціна обов’язкова.</div>
+      <div *ngIf="f.price.errors?.['min']">Ціна має бути більшою за 0.</div>
+    </div>
+
+    <label class="label row">
+      <input type="checkbox" formControlName="inStock" />
+      В наявності
+    </label>
+
+    <label class="label">
+      Посилання на зображення (URL або data:image/…)
+      <input class="input" type="text" formControlName="imageUrl" placeholder="https://..." />
+    </label>
+    <div class="error" *ngIf="f.imageUrl.touched && f.imageUrl.invalid">
+      <div *ngIf="f.imageUrl.errors?.['required']">Зображення обов’язкове.</div>
+      <div *ngIf="f.imageUrl.errors?.['pattern']">Введи коректний URL (https://…) або data:image/…</div>
+    </div>
+
+    <button class="btn" type="submit" [disabled]="form.invalid">
+      Додати
+    </button>
+  </form>
+</div>
