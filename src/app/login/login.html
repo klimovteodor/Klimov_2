@@ -1,0 +1,26 @@
+<div class="auth-wrap">
+  <h2 class="title">Вхід</h2>
+
+  <form class="card" [formGroup]="form" (ngSubmit)="submit()">
+    <label class="label">Email</label>
+    <input class="input" formControlName="email" placeholder="example@mail.com" />
+    <div class="error" *ngIf="form.controls.email.touched && form.controls.email.invalid">
+      Email обовʼязковий
+    </div>
+
+    <label class="label">Пароль</label>
+    <input class="input" type="password" formControlName="password" placeholder="мінімум 4 символи" />
+    <div class="error" *ngIf="form.controls.password.touched && form.controls.password.invalid">
+      Пароль мінімум 4 символи
+    </div>
+
+    <div class="error" *ngIf="error">{{ error }}</div>
+
+    <button class="btn" type="submit">Увійти</button>
+
+    <p class="muted">
+      Немає акаунта?
+      <a routerLink="/register">Реєстрація</a>
+    </p>
+  </form>
+</div>

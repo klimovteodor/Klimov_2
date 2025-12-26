@@ -8,6 +8,7 @@ import { ItemCardComponent } from '../item-card/item-card';
 import { DataService } from '../shared/services/data.service';
 import { Gadget } from '../shared/models/gadget.model';
 import { Observable } from 'rxjs';
+import { AuthService } from '../shared/services/auth.service';
 
 @Component({
   selector: 'app-items-list',
@@ -18,6 +19,7 @@ import { Observable } from 'rxjs';
 })
 export class ItemsListComponent implements OnInit {
   private dataService = inject(DataService);
+  private auth = inject(AuthService);
 
   search = new FormControl<string>('', { nonNullable: true });
 
@@ -34,5 +36,8 @@ export class ItemsListComponent implements OnInit {
         if (!q) this.dataService.loadItems().subscribe();
         else this.dataService.searchItems(q).subscribe();
       });
+  }
+  isLoggedIn(): boolean {
+    return this.auth.isAuthenticated();
   }
 }

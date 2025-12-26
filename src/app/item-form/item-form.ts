@@ -26,10 +26,10 @@ export class ItemFormComponent {
   private router = inject(Router);
 
   form = new FormGroup<GadgetForm>({
-    name: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(2)] }),
-    brand: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
-    price: new FormControl(0, { nonNullable: true, validators: [Validators.required, Validators.min(1)] }),
-    inStock: new FormControl(true, { nonNullable: true }),
+    name: new FormControl('', {nonNullable: true, validators: [Validators.required, Validators.minLength(2)]}),
+    brand: new FormControl('', {nonNullable: true, validators: [Validators.required]}),
+    price: new FormControl(0, {nonNullable: true, validators: [Validators.required, Validators.min(1)]}),
+    inStock: new FormControl(true, {nonNullable: true}),
     imageUrl: new FormControl('', {
       nonNullable: true,
       validators: [
@@ -51,7 +51,9 @@ export class ItemFormComponent {
 
     this.dataService.addItem(value).subscribe({
       next: () => this.router.navigate(['/items']),
-      error: (e) => console.error(e),
+      error: (e) => {
+        console.error(e);
+      },
     });
   }
 }

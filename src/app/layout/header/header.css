@@ -1,5 +1,24 @@
 .header {
-  background-color: #222;
+  background: #222;
   color: white;
-  padding: 16px;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.actions a,
+.actions button {
+  margin-left: 12px;
+  background: none;
+  border: none;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.actions button:hover,
+.actions a:hover {
+  text-decoration: underline;
 }

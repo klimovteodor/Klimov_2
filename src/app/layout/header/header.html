@@ -1,3 +1,10 @@
 <header class="header">
   <h1>{{ title }}</h1>
+
+  <div class="actions">
+    <a *ngIf="!isLoggedIn()" routerLink="/login">Увійти</a>
+    <a *ngIf="!isLoggedIn()" routerLink="/register">Реєстрація</a>
+
+    <button *ngIf="isLoggedIn()" (click)="logout()">Вийти</button>
+  </div>
 </header>

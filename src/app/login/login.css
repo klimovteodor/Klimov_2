@@ -1,0 +1,9 @@
+.auth-wrap { max-width: 420px; margin: 0 auto; padding: 24px 16px; }
+.title { text-align: center; margin: 0 0 14px; }
+.card { border: 1px solid #e2e2e2; border-radius: 14px; padding: 16px; }
+.label { display:block; font-weight: 600; margin: 10px 0 6px; }
+.input { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 10px; }
+.btn { width: 100%; margin-top: 14px; padding: 10px 14px; border: 0; border-radius: 10px; background: #6a0dad; color:#fff; font-weight:700; cursor:pointer; }
+.btn:hover { opacity: 0.92; }
+.error { margin-top: 6px; color: #c62828; font-size: 13px; }
+.muted { text-align:center; margin: 12px 0 0; }
